@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intranet VX Contabilidade — Procedimentos Internos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f1e8;
+    --paper:#fbf8f1;
+    --ink:#1a2820;
+    --ink-soft:#3d4a42;
+    --muted:#6b7268;
+    --line:#d8d2c2;
+    --brand:#1f4d3a;
+    --brand-deep:#0f2e22;
+    --accent:#c9a961;
+    --fiscal:#8b3a3a;
+    --contabil:#1f4d3a;
+    --dp:#3a5478;
+    --legal:#6b4a7a;
+    --danger:#a83232;
+    --warn:#b8860b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.65;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    min-height:100vh;
+  }
+
+  /* SIDEBAR */
+  aside{
+    background:var(--brand-deep);
+    color:#e8e3d3;
+    padding:32px 24px;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    border-right:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:28px;
+    letter-spacing:-0.02em;
+    color:#fbf8f1;
+    margin-bottom:4px;
+  }
+  .logo span{color:var(--accent);font-style:italic}
+  .tag{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    color:var(--accent);
+    margin-bottom:32px;
+    font-weight:500;
+  }
+  .search{
+    width:100%;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    color:#fbf8f1;
+    padding:10px 14px;
+    font-family:inherit;
+    font-size:13px;
+    border-radius:2px;
+    margin-bottom:28px;
+  }
+  .search::placeholder{color:#8a9089}
+  .search:focus{outline:none;border-color:var(--accent)}
+
+  nav h3{
+    font-family:'Fraunces',serif;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.2em;
+    color:#8a9089;
+    font-weight:500;
+    margin:24px 0 10px;
+    padding-bottom:6px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav a{
+    display:block;
+    color:#d4cfc0;
+    text-decoration:none;
+    padding:6px 0;
+    font-size:13.5px;
+    transition:color .15s, padding .15s;
+    border-left:2px solid transparent;
+    padding-left:10px;
+    margin-left:-10px;
+  }
+  nav a:hover{color:var(--accent);border-left-color:var(--accent)}
+  nav .sector-fiscal{color:#e8b4b4}
+  nav .sector-contabil{color:#a8d4bc}
+  nav .sector-dp{color:#b4c4e0}
+  nav .sector-legal{color:#c8b4d4}
+
+  /* MAIN */
+  main{padding:56px 72px;max-width:1100px}
+  header.top{
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+    margin-bottom:48px;
+  }
+  header.top .eyebrow{
+    font-size:11px;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:12px;
+    font-weight:500;
+  }
+  header.top h1{
+    font-family:'Fraunces',serif;
+    font-size:56px;
+    font-weight:600;
+    letter-spacing:-0.025em;
+    line-height:1.05;
+    margin-bottom:16px;
+  }
+  header.top h1 em{color:var(--brand);font-style:italic;font-weight:500}
+  header.top p.lead{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:680px;
+    line-height:1.6;
+  }
+  .meta-bar{
+    display:flex;
+    gap:32px;
+    margin-top:24px;
+    font-size:12.5px;
+    color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .meta-bar strong{color:var(--ink);font-weight:500}
+
+  /* SECTOR HEADERS */
+  section.sector{margin-bottom:80px;scroll-margin-top:20px}
+  .sector-head{
+    display:flex;
+    align-items:baseline;
+    gap:20px;
+    padding:20px 24px;
+    border-radius:3px;
+    margin-bottom:32px;
+    position:relative;
+    overflow:hidden;
+  }
+  .sector-head::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:0.08;
+  }
+  .sector-head .num{
+    font-family:'Fraunces',serif;
+    font-size:48px;
+    font-weight:600;
+    font-style:italic;
+    line-height:1;
+  }
+  .sector-head h2{
+    font-family:'Fraunces',serif;
+    font-size:34px;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .sector-head p{
+    margin-left:auto;
+    max-width:380px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .sec-fiscal .sector-head{background:#faeaea;border-left:4px solid var(--fiscal)}
+  .sec-fiscal .sector-head .num,.sec-fiscal .sector-head h2{color:var(--fiscal)}
+  .sec-contabil .sector-head{background:#e6f0ea;border-left:4px solid var(--contabil)}
+  .sec-contabil .sector-head .num,.sec-contabil .sector-head h2{color:var(--contabil)}
+  .sec-dp .sector-head{background:#e6ecf5;border-left:4px solid var(--dp)}
+  .sec-dp .sector-head .num,.sec-dp .sector-head h2{color:var(--dp)}
+  .sec-legal .sector-head{background:#ede6f2;border-left:4px solid var(--legal)}
+  .sec-legal .sector-head .num,.sec-legal .sector-head h2{color:var(--legal)}
+
+  /* PROCEDURE CARDS */
+  article.proc{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:32px 36px;
+    margin-bottom:20px;
+    position:relative;
+  }
+  article.proc h3{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  article.proc .code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    color:var(--muted);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  article.proc h4{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--muted);
+    font-weight:600;
+    margin:22px 0 10px;
+    padding-bottom:4px;
+    border-bottom:1px dashed var(--line);
+  }
+  article.proc p{margin-bottom:10px;color:var(--ink-soft)}
+  article.proc ol, article.proc ul{margin-left:22px;margin-bottom:12px}
+  article.proc li{margin-bottom:6px;color:var(--ink-soft)}
+  article.proc li strong{color:var(--ink);font-weight:600}
+  article.proc ol li::marker{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--brand);font-weight:500}
+
+  .callout{
+    padding:14px 18px;
+    border-radius:2px;
+    margin:16px 0;
+    font-size:13.5px;
+    border-left:3px solid;
+  }
+  .callout strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;margin-bottom:4px}
+  .callout.warn{background:#fdf6e3;border-color:var(--warn);color:#5c4a0f}
+  .callout.warn strong{color:var(--warn)}
+  .callout.danger{background:#fcebeb;border-color:var(--danger);color:#5c1a1a}
+  .callout.danger strong{color:var(--danger)}
+  .callout.info{background:#e9f1ec;border-color:var(--brand);color:#1f4d3a}
+  .callout.info strong{color:var(--brand)}
+
+  table.deadlines{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:13px;
+  }
+  table.deadlines th, table.deadlines td{
+    padding:10px 12px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+  }
+  table.deadlines th{
+    background:var(--bg);
+    font-weight:600;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+  }
+  table.deadlines td:first-child{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--brand)}
+
+  footer{
+    margin-top:80px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  footer em{font-family:'Fraunces',serif;font-style:italic;color:var(--brand)}
+
+  .hidden{display:none !important}
+
+  @media (max-width:900px){
+    body{grid-template-columns:1fr}
+    aside{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    main{padding:32px 24px}
+    header.top h1{font-size:38px}
+    .sector-head{flex-wrap:wrap}
+    .sector-head p{margin-left:0;margin-top:8px}
+    article.proc{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">VX<span>.</span></div>
+  <div class="tag">Contabilidade · Intranet</div>
+  <input type="text" class="search" id="search" placeholder="Buscar procedimento...">
+
+  <nav>
+    <h3>Índice</h3>
+    <a href="#inicio">Apresentação</a>
+    <a href="#calendario">Calendário de obrigações</a>
+
+    <h3>Setor Fiscal</h3>
+    <a href="#f01" class="sector-fiscal">F01 · Recepção de notas fiscais</a>
+    <a href="#f02" class="sector-fiscal">F02 · Apuração Simples Nacional</a>
+    <a href="#f03" class="sector-fiscal">F03 · Apuração Lucro Presumido</a>
+    <a href="#f04" class="sector-fiscal">F04 · Apuração Lucro Real</a>
+    <a href="#f05" class="sector-fiscal">F05 · SPED Fiscal e Contribuições</a>
+    <a href="#f06" class="sector-fiscal">F06 · Emissão de guias</a>
+    <a href="#f07" class="sector-fiscal">F07 · Reforma Tributária</a>
+
+    <h3>Setor Contábil</h3>
+    <a href="#c01" class="sector-contabil">C01 · Classificação contábil</a>
+    <a href="#c02" class="sector-contabil">C02 · Conciliação bancária</a>
+    <a href="#c03" class="sector-contabil">C03 · Fechamento mensal</a>
+    <a href="#c04" class="sector-contabil">C04 · Balanço anual</a>
+    <a href="#c05" class="sector-contabil">C05 · ECD e ECF</a>
+    <a href="#c06" class="sector-contabil">C06 · Ativo imobilizado</a>
+
+    <h3>Departamento Pessoal</h3>
+    <a href="#d01" class="sector-dp">D01 · Admissão</a>
+    <a href="#d02" class="sector-dp">D02 · Folha de pagamento</a>
+    <a href="#d03" class="sector-dp">D03 · eSocial</a>
+    <a href="#d04" class="sector-dp">D04 · Férias e 13º</a>
+    <a href="#d05" class="sector-dp">D05 · Rescisão</a>
+    <a href="#d06" class="sector-dp">D06 · DCTFWeb e FGTS Digital</a>
+
+    <h3>Legalização</h3>
+    <a href="#l01" class="sector-legal">L01 · Abertura de empresa</a>
+    <a href="#l02" class="sector-legal">L02 · Alterações contratuais</a>
+    <a href="#l03" class="sector-legal">L03 · Licenças e alvarás</a>
+    <a href="#l04" class="sector-legal">L04 · Encerramento (baixa)</a>
+    <a href="#l05" class="sector-legal">L05 · Certidões negativas</a>
+  </nav>
+</aside>
+
+<main>
+  <header class="top" id="inicio">
+    <div class="eyebrow">Manual interno · Versão 2026.1</div>
+    <h1>Procedimentos <em>operacionais</em> da VX Contabilidade.</h1>
+    <p class="lead">Esta intranet reúne, em linguagem direta, o passo a passo dos setores fiscal, contábil, departamento pessoal e legalização. Serve como referência rápida para colaboradores — especialmente quem está começando — e como padrão de qualidade do escritório.</p>
+    <div class="meta-bar">
+      <span>Atualizado em <strong>abril/2026</strong></span>
+      <span>Base legal: <strong>LC 214/25 · EC 132/23 · CLT · CPC</strong></span>
+      <span>Revisão anual: <strong>janeiro</strong></span>
+    </div>
+  </header>
+
+  <!-- CALENDÁRIO -->
+  <section id="calendario" class="sector">
+    <div class="sector-head" style="background:#efeae0;border-left:4px solid var(--ink)">
+      <span class="num" style="color:var(--ink)">00</span>
+      <h2 style="color:var(--ink)">Calendário de obrigações</h2>
+      <p>Principais vencimentos mensais. Sempre conferir o calendário atualizado da Receita Federal e da SEFAZ local — feriados antecipam o vencimento.</p>
+    </div>
+    <article class="proc">
+      <table class="deadlines">
+        <thead><tr><th>Dia</th><th>Obrigação</th><th>Setor</th></tr></thead>
+        <tbody>
+          <tr><td>Dia 07</td><td>Salários · FGTS Digital (competência anterior)</td><td>DP</td></tr>
+          <tr><td>Dia 15</td><td>EFD-Reinf · DCTFWeb (fechamento)</td><td>DP/Fiscal</td></tr>
+          <tr><td>Dia 20</td><td>DAS Simples Nacional · INSS e IRRF retidos</td><td>Fiscal/DP</td></tr>
+          <tr><td>Dia 20</td><td>eSocial (folha) — envio até o dia 15, fechamento dia 20</td><td>DP</td></tr>
+          <tr><td>Dia 25</td><td>PIS/COFINS (Presumido/Real) · IPI</td><td>Fiscal</td></tr>
+          <tr><td>Último dia útil</td><td>ICMS · ISS (conforme município) · IRPJ/CSLL estimativa</td><td>Fiscal</td></tr>
+          <tr><td>Dia 20 do 2º mês</td><td>SPED Fiscal (EFD-ICMS/IPI)</td><td>Fiscal</td></tr>
+          <tr><td>Dia 10 do 2º mês</td><td>EFD-Contribuições</td><td>Fiscal</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <strong>Regra de ouro</strong>
+        Sempre protocolar guias com 2 dias úteis de antecedência. Pagamento em atraso gera multa de 0,33% ao dia (limitada a 20%) + Selic.
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ FISCAL ============ -->
+  <section class="sector sec-fiscal">
+    <div class="sector-head">
+      <span class="num">01</span>
+      <h2>Setor Fiscal</h2>
+      <p>Apuração de tributos, emissão de guias e entrega de obrigações acessórias federais, estaduais e municipais.</p>
+    </div>
+
+    <article class="proc" id="f01">
+      <h3>Recepção e conferência de notas fiscais</h3>
+      <div class="code">F01 · Rotina diária · Responsável: analista fiscal</div>
+
+      <h4>O que fazer</h4>
+      <ol>
+        <li>Baixar diariamente os XMLs de <strong>NF-e, NFC-e, CT-e e NFS-e</strong> pelos portais da SEFAZ, Prefeitura e monitores automáticos (Arquivei, SIEG, NFE.io).</li>
+        <li>Importar os arquivos no sistema contábil do cliente (Domínio, Alterdata, Questor, etc.).</li>
+        <li>Conferir se há <strong>divergências de CFOP, CST/CSOSN, NCM e alíquotas</strong>.</li>
+        <li>Solicitar ao cliente as notas que entraram por e-mail ou papel (compras, serviços tomados).</li>
+        <li>Registrar notas de entrada e saída, inclusive canceladas e denegadas.</li>
+      </ol>
+
+      <h4>Pontos de atenção</h4>
+      <ul>
+        <li><strong>Manifestação do destinatário:</strong> confirmar, ciência ou desconhecer a operação em até 180 dias (obrigatório para contribuintes de ICMS acima de determinado porte).</li>
+        <li><strong>Notas canceladas</strong> têm prazo de 24h após autorização (alguns estados estendem para 168h com multa).</li>
+        <li>Guardar XMLs por <strong>5 anos</strong> (prazo decadencial) — nunca confiar só no DANFE em PDF.</li>
+      </ul>
+
+      <div class="callout warn">
+        <strong>Atenção</strong>
+        XML é o documento fiscal oficial. PDF/DANFE é apenas representação gráfica — sem o XML, a nota não existe para o fisco.
+      </div>
+    </article>
+
+    <article class="proc" id="f02">
+      <h3>Apuração do Simples Nacional</h3>
+      <div class="code">F02 · Mensal · Até dia 20 do mês seguinte</div>
+
+      <h4>Passo a passo</h4>
+      <ol>
+        <li>Conferir se todas as notas do mês foram importadas (entradas e saídas).</li>
+        <li>Segregar receitas por <strong>anexo</strong> (I — comércio; II — indústria; III a V — serviços).</li>
+        <li>Identificar receitas com <strong>ST, monofásico, exportação e imunes</strong> — essas não sofrem tributação integral no DAS.</li>
+        <li>Verificar o <strong>Fator R</strong> para atividades do Anexo V (se folha/receita ≥ 28% nos últimos 12 meses, tributa pelo Anexo III).</li>
+        <li>Gerar o DAS no portal do Simples Nacional (PGDAS-D).</li>
+        <li>Enviar a guia ao cliente até o dia 18 (vencimento dia 20).</li>
+      </ol>
+
+      <h4>Limites vigentes</h4>
+      <ul>
+        <li><strong>MEI:</strong> R$ 81.000/ano (teto mantido em 2026, aguardando ajuste legal).</li>
+        <li><strong>ME:</strong> até R$ 360.000/ano.</li>
+        <li><strong>EPP:</strong> até R$ 4.800.000/ano (limite de enquadramento — ICMS/ISS seguem limite estadual de R$ 3,6 mi).</li>
+        <li><strong>Sublimite estadual:</strong> acima de R$ 3,6 mi, ICMS/ISS passam a ser recolhidos fora do DAS.</li>
+      </ul>
+
+      <div class="callout danger">
+        <strong>Risco de exclusão</strong>
+        Débitos em aberto no Simples geram exclusão automática no início do ano seguinte. Monitorar o Domicílio Tributário Eletrônico (DTE-SN) mensalmente.
+      </div>
+    </article>
+
+    <article class="proc" id="f03">
+      <h3>Apuração do Lucro Presumido</h3>
+      <div class="code">F03 · Trimestral · IRPJ/CSLL · Mensal · PIS/COFINS</div>
+
+      <h4>Base de cálculo (percentuais de presunção)</h4>
+      <ul>
+        <li><strong>Comércio e indústria:</strong> 8% IRPJ · 12% CSLL.</li>
+        <li><strong>Serviços em geral:</strong> 32% IRPJ · 32% CSLL.</li>
+        <li><strong>Transporte de cargas:</strong> 8% · Transporte de passageiros: 16%.</li>
+        <li><strong>Serviços hospitalares:</strong> 8% IRPJ · 12% CSLL.</li>
+      </ul>
+
+      <h4>Alíquotas</h4>
+      <ul>
+        <li>IRPJ: <strong>15%</strong> + adicional de <strong>10%</strong> sobre o que exceder R$ 60.000 no trimestre.</li>
+        <li>CSLL: <strong>9%</strong> sobre a base.</li>
+        <li>PIS: <strong>0,65%</strong> · COFINS: <strong>3%</strong> (cumulativo, sobre faturamento).</li>
+      </ul>
+
+      <h4>Rotina</h4>
+      <ol>
+        <li>Levantar o faturamento do trimestre (regime de caixa ou competência — opção anual irretratável).</li>
+        <li>Aplicar os percentuais de presunção.</li>
+        <li>Somar ganhos de capital e receitas financeiras (tributados integralmente).</li>
+        <li>Gerar DARFs: IRPJ (código 2089), CSLL (2372), PIS (8109), COFINS (2172).</li>
+      </ol>
+    </article>
+
+    <article class="proc" id="f04">
+      <h3>Apuração do Lucro Real</h3>
+      <div class="code">F04 · Trimestral ou Anual (com estimativas)</div>
+
+      <h4>Quem é obrigado</h4>
+      <ul>
+        <li>Receita anual acima de <strong>R$ 78 milhões</strong>.</li>
+        <li>Bancos, seguradoras, factoring, entidades financeiras.</li>
+        <li>Quem aufere lucros do exterior ou possui benefícios fiscais específicos.</li>
+      </ul>
+
+      <h4>Rotina</h4>
+      <ol>
+        <li>Apurar o <strong>lucro líquido contábil</strong> do período.</li>
+        <li>Fazer as <strong>adições</strong> (despesas não dedutíveis: multas de trânsito, brindes, doações sem projeto aprovado, etc.).</li>
+        <li>Fazer as <strong>exclusões</strong> (receitas não tributáveis: dividendos recebidos, reversão de provisões, etc.).</li>
+        <li>Compensar prejuízos fiscais anteriores (limite de <strong>30%</strong> do lucro ajustado).</li>
+        <li>Aplicar alíquotas: IRPJ 15% + adicional 10% · CSLL 9%.</li>
+        <li>Apurar PIS/COFINS não cumulativos (1,65% + 7,6%) com crédito sobre insumos.</li>
+        <li>Controlar no LALUR (parte A e B) — hoje integrado à ECF.</li>
+      </ol>
+
+      <div class="callout info">
+        <strong>Dica prática</strong>
+        Todo cliente Lucro Real deve ter plano de contas detalhado, controle de estoque permanente e conciliação contábil rigorosa. Erro aqui vira autuação.
+      </div>
+    </article>
+
+    <article class="proc" id="f05">
+      <h3>SPED Fiscal (EFD-ICMS/IPI) e EFD-Contribuições</h3>
+      <div class="code">F05 · Mensal · Entrega até o dia 20 e dia 10 do 2º mês subsequente</div>
+
+      <h4>EFD-ICMS/IPI</h4>
+      <ol>
+        <li>Fechar a apuração fiscal do mês no sistema.</li>
+        <li>Gerar o arquivo TXT layout SPED.</li>
+        <li>Validar no <strong>PVA-SPED</strong> (Programa Validador e Assinador).</li>
+        <li>Assinar com certificado digital e transmitir.</li>
+        <li>Guardar recibo de entrega por 5 anos.</li>
+      </ol>
+
+      <h4>EFD-Contribuições (PIS/COFINS)</h4>
+      <p>Obrigatória para Lucro Real, Presumido e imunes/isentas com receita acima de limite específico. Detalha apuração de PIS/COFINS e Contribuição Previdenciária sobre Receita Bruta (CPRB), quando aplicável.</p>
+
+      <div class="callout warn">
+        <strong>Multas</strong>
+        Entrega em atraso: R$ 500/mês (ME/EPP) ou R$ 1.500/mês (demais). Omissão ou inexatidão: 3% do valor das operações (mínimo R$ 100).
+      </div>
+    </article>
+
+    <article class="proc" id="f06">
+      <h3>Emissão e envio de guias</h3>
+      <div class="code">F06 · Rotina mensal</div>
+
+      <ol>
+        <li>Após apuração, gerar as guias no sistema ou portais (e-CAC, SEFAZ, prefeitura).</li>
+        <li>Conferir valores, vencimentos e códigos de receita.</li>
+        <li>Enviar ao cliente por e-mail ou portal com <strong>antecedência mínima de 2 dias úteis</strong>.</li>
+        <li>Registrar envio em planilha/CRM.</li>
+        <li>No dia seguinte ao vencimento, conferir pagamento (comprovante ou extrato).</li>
+      </ol>
+    </article>
+
+    <article class="proc" id="f07">
+      <h3>Reforma Tributária — CBS, IBS e IS</h3>
+      <div class="code">F07 · Transição 2026–2033</div>
+
+      <p>A EC 132/2023 e a LC 214/2025 instituíram o IVA dual brasileiro. O escritório precisa acompanhar e orientar os clientes durante a transição.</p>
+
+      <h4>Cronograma</h4>
+      <ul>
+        <li><strong>2026:</strong> CBS com alíquota teste de 0,9% e IBS de 0,1% (compensáveis com PIS/COFINS).</li>
+        <li><strong>2027:</strong> CBS plena entra em vigor; PIS e COFINS são extintos. IPI zerado (exceto ZFM).</li>
+        <li><strong>2029–2032:</strong> redução gradual de ICMS/ISS e aumento do IBS.</li>
+        <li><strong>2033:</strong> extinção total de ICMS e ISS.</li>
+      </ul>
+
+      <h4>O que fazer agora</h4>
+      <ol>
+        <li>Atualizar cadastros de produtos com <strong>NCM e classificação no regime regular, diferenciado ou específico</strong>.</li>
+        <li>Revisar contratos de longo prazo (cláusulas de repasse tributário).</li>
+        <li>Orientar clientes sobre o impacto no fluxo de caixa (crédito financeiro amplo do IVA).</li>
+        <li>Acompanhar regulamentos complementares da RFB e do Comitê Gestor do IBS.</li>
+      </ol>
+
+      <div class="callout info">
+        <strong>Split payment</strong>
+        A partir de 2027, parte dos pagamentos será segregada automaticamente pelos adquirentes/bancos para recolhimento direto do IVA. Cliente precisa estar preparado tecnologicamente.
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ CONTÁBIL ============ -->
+  <section class="sector sec-contabil">
+    <div class="sector-head">
+      <span class="num">02</span>
+      <h2>Setor Contábil</h2>
+      <p>Escrituração, fechamentos, demonstrações financeiras e entrega da ECD/ECF conforme CPCs e NBCs vigentes.</p>
+    </div>
+
+    <article class="proc" id="c01">
+      <h3>Classificação e escrituração contábil</h3>
+      <div class="code">C01 · Rotina diária/mensal</div>
+
+      <ol>
+        <li>Receber documentos do cliente (extratos, notas, recibos, contratos).</li>
+        <li>Classificar cada lançamento pelo <strong>plano de contas</strong> do cliente, respeitando a estrutura: Ativo, Passivo, PL, Receitas, Custos, Despesas.</li>
+        <li>Aplicar o <strong>regime de competência</strong> (CPC 00): reconhecer receita/despesa no período em que ocorreram, não quando pagos.</li>
+        <li>Usar históricos padronizados (evitar "diversos" ou "conforme documento").</li>
+        <li>Anexar documento-base ao lançamento quando possível.</li>
+      </ol>
+
+      <div class="callout info">
+        <strong>Princípio básico</strong>
+        Débito e crédito precisam se igualar. Todo lançamento tem ao menos uma contrapartida. Nunca "forçar" conciliação com conta de ajustes.
+      </div>
+    </article>
+
+    <article class="proc" id="c02">
+      <h3>Conciliação bancária</h3>
+      <div class="code">C02 · Mensal · Até o 10º dia útil</div>
+
+      <ol>
+        <li>Importar OFX/extrato de todas as contas do cliente.</li>
+        <li>Cruzar cada item do extrato com os lançamentos do razão.</li>
+        <li>Identificar pendências: cheques não compensados, depósitos em trânsito, tarifas não lançadas, estornos.</li>
+        <li>Lançar os itens faltantes e ajustar.</li>
+        <li>O saldo final do razão precisa bater com o saldo final do extrato na data de fechamento.</li>
+      </ol>
+
+      <div class="callout danger">
+        <strong>Regra inegociável</strong>
+        Não se fecha mês com banco desconciliado. Diferença de R$ 0,01 precisa ser investigada.
+      </div>
+    </article>
+
+    <article class="proc" id="c03">
+      <h3>Fechamento mensal</h3>
+      <div class="code">C03 · Até o 15º dia útil do mês seguinte</div>
+
+      <h4>Checklist</h4>
+      <ul>
+        <li>Todas as notas fiscais escrituradas ✓</li>
+        <li>Folha de pagamento integrada ✓</li>
+        <li>Bancos conciliados ✓</li>
+        <li>Impostos apurados e provisionados ✓</li>
+        <li>Depreciações e amortizações calculadas ✓</li>
+        <li>Empréstimos atualizados (juros apropriados) ✓</li>
+        <li>Estoque conferido (para clientes com controle) ✓</li>
+        <li>Balancete gerado e conferido ✓</li>
+      </ul>
+
+      <p>Após fechamento, gerar <strong>balancete de verificação</strong> e enviar ao cliente com breve análise (principais variações em relação ao mês anterior).</p>
+    </article>
+
+    <article class="proc" id="c04">
+      <h3>Balanço patrimonial anual</h3>
+      <div class="code">C04 · Encerramento em 31/12 · Entrega até 30/04</div>
+
+      <h4>Demonstrações obrigatórias (Lei 6.404/76 e CPC)</h4>
+      <ul>
+        <li>Balanço Patrimonial (BP)</li>
+        <li>Demonstração do Resultado do Exercício (DRE)</li>
+        <li>Demonstração de Lucros ou Prejuízos Acumulados (DLPA) ou DMPL</li>
+        <li>Demonstração dos Fluxos de Caixa (DFC) — obrigatória para S.A. e grandes empresas</li>
+        <li>Notas Explicativas</li>
+      </ul>
+
+      <h4>Rotina de encerramento</h4>
+      <ol>
+        <li>Fechar dezembro normalmente (C03).</li>
+        <li>Apurar resultado e transferir para Lucros/Prejuízos Acumulados.</li>
+        <li>Destinar o lucro conforme contrato social (reserva legal, dividendos, retenção).</li>
+        <li>Gerar as demonstrações e notas explicativas.</li>
+        <li>Assinatura do contador (CRC ativo) e administrador.</li>
+        <li>Registro em Junta Comercial (para S.A. e empresas de grande porte).</li>
+      </ol>
+    </article>
+
+    <article class="proc" id="c05">
+      <h3>ECD e ECF</h3>
+      <div class="code">C05 · Anual · ECD até último dia útil de maio · ECF até último dia útil de julho</div>
+
+      <h4>ECD — Escrituração Contábil Digital</h4>
+      <p>Substitui os livros Diário e Razão em papel. Obrigatória para Lucro Real, Presumido (que distribuiu lucros isentos acima da presunção), imunes/isentas com faturamento relevante, e demais pessoas jurídicas conforme IN RFB.</p>
+
+      <h4>ECF — Escrituração Contábil Fiscal</h4>
+      <p>Substitui a antiga DIPJ. Apresenta a apuração de IRPJ e CSLL e o LALUR/LACS digital. Obrigatória para quase todas as PJ, exceto Simples Nacional e imunes com receita baixa.</p>
+
+      <ol>
+        <li>Gerar arquivo no sistema contábil.</li>
+        <li>Validar no PVA correspondente.</li>
+        <li>Assinar digitalmente (contador + representante legal).</li>
+        <li>Transmitir via Receitanet.</li>
+      </ol>
+
+      <div class="callout warn">
+        <strong>Multa por atraso</strong>
+        ECD/ECF: 0,25% da receita bruta por mês-calendário de atraso (limitada a 10%). Valores mínimos significativos.
+      </div>
+    </article>
+
+    <article class="proc" id="c06">
+      <h3>Controle do ativo imobilizado</h3>
+      <div class="code">C06 · Rotina mensal</div>
+
+      <ol>
+        <li>Cadastrar cada bem adquirido com: descrição, data, valor, NF, vida útil, taxa de depreciação.</li>
+        <li>Calcular <strong>depreciação mensal</strong> conforme vida útil econômica (CPC 27) — não usar cegamente as taxas fiscais (IN RFB 1.700).</li>
+        <li>Registrar baixas (venda, doação, obsolescência) com apuração de ganho/perda.</li>
+        <li>Fazer inventário físico pelo menos uma vez ao ano.</li>
+        <li>Testar impairment (redução ao valor recuperável — CPC 01) quando houver indícios.</li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- ============ DP ============ -->
+  <section class="sector sec-dp">
+    <div class="sector-head">
+      <span class="num">03</span>
+      <h2>Departamento Pessoal</h2>
+      <p>Admissões, folha, eSocial, férias, 13º, rescisões e todas as obrigações trabalhistas e previdenciárias.</p>
+    </div>
+
+    <article class="proc" id="d01">
+      <h3>Admissão de empregado</h3>
+      <div class="code">D01 · Antes do início das atividades</div>
+
+      <h4>Documentos a solicitar</h4>
+      <ul>
+        <li>RG, CPF e comprovante de residência</li>
+        <li>Carteira de Trabalho Digital (basta o CPF)</li>
+        <li>PIS/PASEP/NIS</li>
+        <li>Título de eleitor, certificado de reservista (quando aplicável)</li>
+        <li>Certidão de nascimento/casamento e dos filhos (salário-família e IRRF)</li>
+        <li>Comprovante de escolaridade</li>
+        <li>Atestado de Saúde Ocupacional (ASO) admissional — obrigatório antes do início</li>
+        <li>Uma foto 3x4</li>
+        <li>Dados bancários</li>
+      </ul>
+
+      <h4>Procedimento</h4>
+      <ol>
+        <li>Cadastrar o empregado no sistema de folha.</li>
+        <li>Elaborar contrato de trabalho (experiência 45+45 dias, prazo determinado ou indeterminado).</li>
+        <li>Enviar evento <strong>S-2200 no eSocial antes do início da jornada</strong>.</li>
+        <li>Registrar na CTPS Digital.</li>
+        <li>Arquivar ficha de registro, contrato, ASO e demais documentos.</li>
+        <li>Enviar ao cliente ficha do empregado para assinatura em primeiro dia.</li>
+      </ol>
+
+      <div class="callout danger">
+        <strong>Atenção crítica</strong>
+        O registro no eSocial é obrigatório ANTES do início das atividades. Admissão sem registro gera multa trabalhista e possível autuação por trabalho irregular.
+      </div>
+    </article>
+
+    <article class="proc" id="d02">
+      <h3>Folha de pagamento</h3>
+      <div class="code">D02 · Mensal · Fechamento até dia 5</div>
+
+      <ol>
+        <li>Receber do cliente: faltas, horas extras, adicionais, afastamentos, admissões e desligamentos do mês.</li>
+        <li>Lançar variáveis no sistema.</li>
+        <li>Calcular proventos (salário, HE, DSR, adicionais) e descontos (INSS, IRRF, vale-transporte até 6%, pensão, faltas).</li>
+        <li>Conferir líquidos antes de fechar.</li>
+        <li>Gerar recibos/holerites.</li>
+        <li>Integrar com a contabilidade (provisões de férias e 13º mensalmente).</li>
+        <li>Enviar ao cliente a folha + guias (FGTS, INSS, IRRF) para pagamento.</li>
+      </ol>
+
+      <h4>Alíquotas vigentes (2026)</h4>
+      <ul>
+        <li><strong>INSS empregado</strong> (tabela progressiva): 7,5% / 9% / 12% / 14% — teto sobre R$ 8.157,41 (valor-referência, conferir portaria anual).</li>
+        <li><strong>INSS patronal:</strong> 20% (CPP) + RAT (1%, 2% ou 3%) + Terceiros (média 5,8%) — ou Desoneração da Folha em setores específicos (lei prorrogada até 2027 com reoneração gradual).</li>
+        <li><strong>FGTS:</strong> 8% sobre a remuneração.</li>
+        <li><strong>IRRF:</strong> tabela progressiva com faixa de isenção até R$ 2.259,20 (desconto simplificado de R$ 564 disponível).</li>
+      </ul>
+    </article>
+
+    <article class="proc" id="d03">
+      <h3>eSocial</h3>
+      <div class="code">D03 · Eventos diários e mensais</div>
+
+      <p>Sistema unificado que substituiu GFIP, CAGED, RAIS, DIRF (parcialmente) e outras obrigações.</p>
+
+      <h4>Principais eventos</h4>
+      <ul>
+        <li><strong>S-1000 a S-1070:</strong> tabelas do empregador (cadastro inicial).</li>
+        <li><strong>S-2200:</strong> admissão.</li>
+        <li><strong>S-2205/S-2206:</strong> alteração cadastral/contratual.</li>
+        <li><strong>S-2230:</strong> afastamento temporário.</li>
+        <li><strong>S-2299:</strong> rescisão.</li>
+        <li><strong>S-1200:</strong> remuneração mensal.</li>
+        <li><strong>S-1210:</strong> pagamentos.</li>
+        <li><strong>S-1299:</strong> fechamento da folha (até dia 15).</li>
+        <li><strong>S-2210:</strong> CAT (acidente de trabalho) — até o 1º dia útil seguinte.</li>
+      </ul>
+
+      <div class="callout warn">
+        <strong>Fechamento</strong>
+        Após o S-1299, o sistema integra com DCTFWeb e FGTS Digital. Erros no eSocial travam a geração das guias.
+      </div>
+    </article>
+
+    <article class="proc" id="d04">
+      <h3>Férias e 13º salário</h3>
+      <div class="code">D04 · Rotina anual</div>
+
+      <h4>Férias</h4>
+      <ol>
+        <li>Período aquisitivo: <strong>12 meses</strong> trabalhados. Concessão: <strong>nos 12 meses seguintes</strong>.</li>
+        <li>Aviso ao empregado com no mínimo <strong>30 dias de antecedência</strong>.</li>
+        <li>Pagamento até <strong>2 dias antes</strong> do início das férias, com adicional de 1/3 constitucional.</li>
+        <li>Possibilidade de parcelamento em até 3 períodos (um deles ≥ 14 dias, os demais ≥ 5 dias).</li>
+        <li>Abono pecuniário: vender 1/3 das férias (até 10 dias).</li>
+      </ol>
+
+      <h4>13º salário</h4>
+      <ol>
+        <li><strong>1ª parcela:</strong> entre 1º de fevereiro e 30 de novembro (metade do salário, sem descontos).</li>
+        <li><strong>2ª parcela:</strong> até 20 de dezembro (com descontos de INSS e IRRF sobre o total).</li>
+        <li>Cálculo proporcional: 1/12 por mês trabalhado (≥ 15 dias no mês conta).</li>
+      </ol>
+
+      <div class="callout danger">
+        <strong>Férias em dobro</strong>
+        Não conceder dentro do período concessivo obriga o pagamento em dobro (art. 137 CLT).
+      </div>
+    </article>
+
+    <article class="proc" id="d05">
+      <h3>Rescisão contratual</h3>
+      <div class="code">D05 · Prazo de pagamento: 10 dias corridos</div>
+
+      <h4>Verbas conforme modalidade</h4>
+      <ul>
+        <li><strong>Sem justa causa (pelo empregador):</strong> saldo de salário, aviso prévio (indenizado ou trabalhado), 13º proporcional, férias vencidas + proporcionais + 1/3, FGTS + multa de 40%, guias para seguro-desemprego e saque FGTS.</li>
+        <li><strong>Pedido de demissão:</strong> saldo, 13º proporcional, férias proporcionais + 1/3. Sem multa do FGTS e sem saque.</li>
+        <li><strong>Justa causa:</strong> apenas saldo e férias vencidas + 1/3.</li>
+        <li><strong>Acordo (art. 484-A CLT):</strong> aviso e multa FGTS pela metade; saque de 80% do FGTS; sem seguro-desemprego.</li>
+        <li><strong>Fim de contrato determinado / experiência:</strong> saldo, 13º e férias proporcionais. Sem aviso e sem multa do FGTS (se término no prazo).</li>
+      </ul>
+
+      <h4>Procedimento</h4>
+      <ol>
+        <li>Gerar Termo de Rescisão do Contrato de Trabalho (TRCT).</li>
+        <li>Enviar evento S-2299 no eSocial.</li>
+        <li>Pagar em até 10 dias da comunicação/término.</li>
+        <li>Entregar guias (se aplicável): chave para saque FGTS e requerimento de seguro-desemprego (via portal gov.br/Emprega Brasil).</li>
+        <li>Homologação sindical <strong>não é mais obrigatória</strong> desde a Reforma Trabalhista (2017) — mas pode ser exigida por convenção coletiva.</li>
+      </ol>
+    </article>
+
+    <article class="proc" id="d06">
+      <h3>DCTFWeb e FGTS Digital</h3>
+      <div class="code">D06 · Mensal</div>
+
+      <h4>DCTFWeb</h4>
+      <p>Declaração que confessa os débitos previdenciários e de terceiros. Gerada automaticamente a partir do eSocial e EFD-Reinf. Entrega até o dia 15 do mês seguinte. O DARF é emitido dentro do sistema.</p>
+
+      <h4>FGTS Digital</h4>
+      <p>Substituiu a GFIP para fins de FGTS desde 2024. Também é alimentado pelo eSocial. Guia gerada no portal do FGTS Digital com vencimento no <strong>dia 20</strong> do mês seguinte (alterado de dia 7 para dia 20).</p>
+
+      <div class="callout info">
+        <strong>Fluxo integrado</strong>
+        eSocial S-1299 → DCTFWeb (INSS) + FGTS Digital (FGTS) → emissão de DARF e guia FGTS → pagamento pelo cliente.
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ LEGALIZAÇÃO ============ -->
+  <section class="sector sec-legal">
+    <div class="sector-head">
+      <span class="num">04</span>
+      <h2>Legalização</h2>
+      <p>Constituição, alterações, licenciamento e encerramento de empresas junto aos órgãos competentes.</p>
+    </div>
+
+    <article class="proc" id="l01">
+      <h3>Abertura de empresa</h3>
+      <div class="code">L01 · Prazo médio: 3 a 15 dias úteis (via Redesim)</div>
+
+      <h4>Etapas</h4>
+      <ol>
+        <li><strong>Viabilidade:</strong> consulta prévia de nome empresarial e endereço (prefeitura e Junta Comercial) pelo portal Redesim/Gov.br.</li>
+        <li><strong>Definir:</strong> tipo societário (MEI, LTDA, SLU, S.A., EI), CNAEs, capital social, endereço.</li>
+        <li><strong>DBE:</strong> Documento Básico de Entrada no CNPJ (gerado no Coletor Nacional).</li>
+        <li><strong>Contrato social:</strong> elaborar conforme Código Civil (LTDA — art. 1.052 ss) ou estatuto (S.A.).</li>
+        <li><strong>Registro:</strong>
+          <ul>
+            <li>Junta Comercial (empresas empresárias).</li>
+            <li>Cartório de Registro Civil de PJ (sociedades simples).</li>
+          </ul>
+        </li>
+        <li><strong>CNPJ:</strong> emitido automaticamente após registro (integração Redesim).</li>
+        <li><strong>Inscrição Estadual:</strong> para contribuintes de ICMS.</li>
+        <li><strong>Inscrição Municipal e Alvará:</strong> prefeitura do local.</li>
+        <li><strong>Licenças específicas:</strong> Vigilância Sanitária, Bombeiros, Ambiental (quando aplicável).</li>
+        <li><strong>Certificado digital:</strong> e-CNPJ A1 ou A3 para acesso a obrigações.</li>
+        <li><strong>Enquadramento tributário:</strong> opção pelo Simples (até 30 dias do CNPJ ou em janeiro de cada ano).</li>
+      </ol>
+
+      <div class="callout info">
+        <strong>MEI simplificado</strong>
+        Abertura é gratuita e instantânea no Portal do Empreendedor (gov.br/empreendedor). Não confundir serviço do escritório com serviço público gratuito.
+      </div>
+    </article>
+
+    <article class="proc" id="l02">
+      <h3>Alterações contratuais</h3>
+      <div class="code">L02 · Prazo: 30 dias da deliberação</div>
+
+      <h4>Quando ocorrem</h4>
+      <ul>
+        <li>Alteração de endereço, CNAE, capital social, nome empresarial.</li>
+        <li>Entrada ou saída de sócios.</li>
+        <li>Transformação de tipo societário.</li>
+        <li>Alteração de administradores.</li>
+      </ul>
+
+      <h4>Procedimento</h4>
+      <ol>
+        <li>Elaborar instrumento de alteração (aditivo contratual ou ata).</li>
+        <li>Protocolar na Junta Comercial via Redesim.</li>
+        <li>Atualizar CNPJ (DBE vinculado).</li>
+        <li>Atualizar inscrição estadual e municipal, se aplicável.</li>
+        <li>Notificar clientes e fornecedores quando houver mudança relevante.</li>
+      </ol>
+    </article>
+
+    <article class="proc" id="l03">
+      <h3>Licenças e alvarás</h3>
+      <div class="code">L03 · Renovação: geralmente anual</div>
+
+      <ul>
+        <li><strong>Alvará de Funcionamento:</strong> prefeitura. Pode ser provisório (até 180 dias) para atividades de baixo risco.</li>
+        <li><strong>Licença Sanitária:</strong> ANVISA/Vigilância Sanitária — indústrias alimentícias, farmácias, clínicas.</li>
+        <li><strong>AVCB/CLCB:</strong> Corpo de Bombeiros — depende da área e atividade.</li>
+        <li><strong>Licença Ambiental:</strong> órgão estadual/municipal — atividades potencialmente poluidoras.</li>
+        <li><strong>Registro em conselho profissional:</strong> CRM, CRO, CREA, CRC etc. — conforme atividade.</li>
+      </ul>
+
+      <div class="callout warn">
+        <strong>Classificação de risco</strong>
+        A Redesim classifica a atividade em baixo, médio ou alto risco. Baixo risco dispensa licenças prévias (Lei 13.874/19 — Liberdade Econômica).
+      </div>
+    </article>
+
+    <article class="proc" id="l04">
+      <h3>Encerramento (baixa) de empresa</h3>
+      <div class="code">L04 · Prazo médio: 30 a 90 dias</div>
+
+      <ol>
+        <li>Decisão dos sócios formalizada em distrato social ou ata.</li>
+        <li>Quitar ou parcelar todos os débitos (a Lei 11.598/07 permite baixa com pendências, mas a responsabilidade recai sobre os sócios).</li>
+        <li>Entregar últimas obrigações acessórias (ECD, ECF, DEFIS, DASN-SIMEI, eSocial, DCTFWeb).</li>
+        <li>Baixa na Junta Comercial/Cartório.</li>
+        <li>Baixa do CNPJ (automática via Redesim).</li>
+        <li>Baixa da Inscrição Estadual e Municipal.</li>
+        <li>Cancelamento de certificado digital e alvarás.</li>
+        <li>Guardar documentação fiscal, contábil e trabalhista por <strong>5 a 30 anos</strong> conforme o tipo (FGTS: 30 anos; fiscais: 5 anos; trabalhistas: 5 anos após extinção do contrato).</li>
+      </ol>
+    </article>
+
+    <article class="proc" id="l05">
+      <h3>Certidões negativas</h3>
+      <div class="code">L05 · Sob demanda · Rotina trimestral recomendada</div>
+
+      <h4>Principais certidões</h4>
+      <ul>
+        <li><strong>CND Federal</strong> (RFB + PGFN): unificada, engloba tributos federais e dívida ativa da União, inclusive previdenciários.</li>
+        <li><strong>CRF — FGTS:</strong> Certificado de Regularidade do FGTS (Caixa).</li>
+        <li><strong>CND Estadual:</strong> SEFAZ do estado.</li>
+        <li><strong>CND Municipal:</strong> prefeitura.</li>
+        <li><strong>CNDT:</strong> Certidão Negativa de Débitos Trabalhistas (TST).</li>
+      </ul>
+
+      <p>Todas emitidas online e gratuitamente. Validade geralmente de <strong>180 dias</strong> (CNDT e CND federal) ou <strong>30 dias</strong> (CRF-FGTS).</p>
+
+      <div class="callout info">
+        <strong>Recomendação</strong>
+        Extrair todas as certidões trimestralmente para todos os clientes. Irregularidades descobertas cedo são mais baratas de resolver.
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <div>
+      <em>VX Contabilidade</em> — Intranet de Procedimentos · Uso interno.<br>
+      Este material não substitui a legislação vigente nem dispensa a análise técnica caso a caso.
+    </div>
+    <div>
+      Dúvidas ou sugestões → supervisão técnica.<br>
+      Última revisão: abril/2026.
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Busca simples
+  const search = document.getElementById('search');
+  const articles = document.querySelectorAll('article.proc');
+  const sections = document.querySelectorAll('section.sector');
+  search.addEventListener('input', e => {
+    const q = e.target.value.toLowerCase().trim();
+    if(!q){
+      articles.forEach(a => a.classList.remove('hidden'));
+      sections.forEach(s => s.classList.remove('hidden'));
+      return;
+    }
+    sections.forEach(sec => {
+      let anyVisible = false;
+      sec.querySelectorAll('article.proc').forEach(a => {
+        const match = a.textContent.toLowerCase().includes(q);
+        a.classList.toggle('hidden', !match);
+        if(match) anyVisible = true;
+      });
+      // Mantém calendário sempre visível? Não, filtra tb
+      sec.classList.toggle('hidden', !anyVisible);
+    });
+  });
+</script>
+
+</body>
+</html>
